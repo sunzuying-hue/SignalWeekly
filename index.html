@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>咨讯 · 交互与游戏观察</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1080px);background:#f7f6ef;color:#172720;font:16px/1.8 system-ui,sans-serif}header,footer,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:2px solid}b{font-size:28px;letter-spacing:-1px}small,time,footer,em{font:13px monospace}select{margin-left:auto;max-width:100%}select,button{font:inherit;border:1px solid #bbbcb2;padding:5px 14px;background:transparent;cursor:pointer;border-radius:30px;color:inherit}button.active,button:hover{background:#172720;color:white}section{margin:24px 0;background:#dafe75;padding:5%;border-radius:12px;justify-content:space-between}section div{flex:1;min-width:240px}svg{width:34%;margin:auto}h1{font-size:clamp(32px,4vw,56px);line-height:1.16;max-width:10em;margin:22px 0;letter-spacing:-.04em}p{max-width:42em;margin:12px 0}nav{margin:30px 0 18px;gap:7px;font-size:14px}article{display:grid;grid-template-columns:17% 1fr;border-top:1px solid #b6bcb2;padding:26px 0}aside{color:#366149}time{display:block;margin-top:8px}h2{font-size:23px;margin:0;line-height:1.4}details{max-width:43em;color:#415b4b}summary{cursor:pointer;font-size:14px;font-weight:bold}a{display:inline-block;color:#20584c;font-size:14px;margin:10px 20px 0 0;text-underline-offset:4px}footer{border-top:2px solid;margin-bottom:26px;line-height:1.8} @media(max-width:680px){article{display:block}time{display:inline;margin-left:14px}aside{margin-bottom:10px}svg{width:60%}header small{display:none}select{font-size:13px}h2{font-size:20px}button{padding:4px 9px}}
+h3{font-size:17px;margin:24px 0 6px;color:#346748}article{scroll-margin-top:12px}article p{line-height:1.95}article p:empty{display:none}details{padding:12px 18px;background:#e9efe1;margin:18px 0}table{width:100%;max-width:42em;text-align:left;border-spacing:0 4px}td,th{padding:4px 9px;width:50%}#toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:6px 26px;margin-bottom:23px}#toc a{margin:0;text-decoration:none;border-bottom:1px solid #ddd;padding:6px 0}#toc a:hover{text-decoration:underline}</style>
+<header><b>◩ 咨讯</b><small>PLAY / INTERFACE / MARKETS / ART SCHOOLS</small><select aria-label="选择周报或月报"></select></header>
+<section><div><em></em><h1></h1><p></p></div>
+<svg viewBox="0 0 320 210" aria-label="像素变色龙插画" role="img"><defs><pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><circle r="1.3" fill="#97bf51"/></pattern></defs><path fill="url(#p)" d="M0 0H320V210H0Z"/><g fill="#153e35"><path d="M12 161H310V173H12ZM65 150V117H80V95H97V80H118V68H183V51H196V34H211V19H226V36H244V52H261V69H277V86H293V119H230V133H211V160H181V148H194V127H132V145H147V160H110V128H96V147Z"/><path d="M92 117H73V92H32V106H17V146H60V121H43V132H33V115H60V158H18V147H5V96H20V80H76V99H92Z"/></g><path fill="#41a976" d="M94 114V98H111V85H137V76H191V64H207V48H221V58H239V92H260V105H209V119H110V114Z"/><path fill="#fc774a" d="M127 85H143V100H159V118H143V104H127ZM164 76H180V91H196V107H180V93H164ZM268 108H315V117H268Z"/><circle cx="232" cy="73" r="23" fill="#fffde7"/><circle cx="241" cy="71" r="11" fill="#153e35"/><path fill="#fc774a" d="M57 16H66V30H80V39H66V53H57V39H43V30H57Z"/></svg></section>
+<nav id="top"></nav><div id="toc"></div><main></main><a href="#top">↑ 回到目录</a><footer>咨讯　/　交互、游戏、科技与日本美大观察　 ·　 周一更新周报，每月 1 日回顾上月　 ·　 北京时间</footer>
+<script>const issues=[
+  {
+    "type": "周报",
+    "date": "2026.12.21 — 12.27",
+    "title": "两个人的团队，千万人的游戏",
+    "intro": "一款让你给自己上色，另一款让你和朋友出海钓鱼。两支小团队怎样把玩家之间的反应变成玩法？",
+    "items": [
+      [
+        "独立游戏",
+        "12.23",
+        "光照为什么能毁掉一局躲猫猫？",
+        "在《めっちゃカメレオン》里，你可以站在厨房的黑白格地砖上，把白色身体涂成相同的格子。只要搜寻者换个角度，身体和地砖的格线就可能错开。选在哪里藏、摆什么姿势、要不要花时间补一条线，都取决于你猜对方会从哪里看过来。</p><h3>从电视节目到两个月的原型迭代</h3><p>Lemorion 在电视里看过艺术家把自己的身体画成周围的景色。他和搭档 Haganeiro 把这个记忆带进了道具躲猫猫游戏。传统玩法让玩家变成场景中的物件，这一次，玩家得亲手制造伪装。两人此前用 UEFN 制作小游戏，熟悉编辑器的操作，转向 UE5 后先搭出能完整玩一轮的系统，再一边加画面、一边找人试玩和修错误。两人向 Unreal Engine 介绍，制作历时约两个月。</p><h3>最棘手的破绽来自引擎</h3><p>开发者发现，给场景预先计算好光照后，移动角色有时像是浮在背景上。即使玩家把颜色调得完全一致，角色仍会因为受光不同露馅。团队改用 Lumen，让角色和环境对光线变化作出更一致的反应。这样一来，玩家更有机会从失败中学到东西，比如下次该换个位置，或把轮廓藏到阴影里。</p><p>12 月 23 日的年度回顾援引了团队此前公布的累计销量，已超过 2,000 万份。理解它的传播潜力，可以观察同一段录像里两种不同的乐趣。躲藏者知道自己藏在哪，紧张的是对方会不会回头；观众如果不知道答案，也能暂停画面一起找。仅靠一张截图，观众就能参与核心玩法。</p>",
+        "把这个机制借到亲子绘画游戏里，可以让孩子先把一个角色藏进画面，再请家长指认。记录家长误认了什么，把那次误认变成故事的下一句。这样画出来的纹理和轮廓会真正改变另一位参与者的行动。",
+        "Steam 日区",
+        "https://store.steampowered.com/app/4704690/?l=japanese",
+        "Unreal Engine 团队访谈",
+        "https://www.unrealengine.com/developer-interviews/meccha-chameleon-how-two-devs-built-the-indie-smash-hit-of-the-summer?lang=ja",
+        "销量出处",
+        "https://automaton-media.com/articles/newsjp/20261223-486575/"
+      ],
+      [
+        "独立游戏",
+        "12.23",
+        "Dazed Games 如何让一条上钩的鱼变成多人闹剧",
+        "《How to Fish》支持 1 至 4 人。船撞上小岛后，玩家得靠钓鱼找回家的办法。它最反常的地方发生在鱼离开水面的那一刻。通常钓到鱼，动作就结束了；这里，飞起来的鱼又成了射击目标。有人把鱼甩上天，旁边的人得立刻判断朝哪里开枪。</p><h3>一个被搁置三年的点子</h3><p>两位创始人 2017 年在高中学游戏编程时相识。2022 年，他们参加了一场以「岸边」为题的 Game Jam，用一个月做出原型。灵感来自手机游戏《Ridiculous Fishing》，在那款游戏里，玩家把鱼弹到空中，再用手指点击射击。两人想到，把这种操作搬进自己擅长的物理模拟环境，鱼的运动和玩家的失误就能创造出更多变化。</p><p>原型随后被放了约三年。两人于 2024 年成立公司，前作《Out of Hand: Deluxe》发行表现不如预期，才重新考虑这款钓鱼游戏。两人负责设计、编程、二维与三维美术、物理及网络，音乐和声音设计另有合作者。所谓两人团队，指承担主要开发工作的核心成员。</p><h3>把制作和发行连起来看</h3><p>团队在 GameWith 采访中说，几乎所有动画都由物理运算实时产生。他们希望射击响应干脆，物体的动作却带点笨拙。前者让玩家觉得自己能控制局面，后者让同一个动作每次都可能演出新笑料。</p><p>团队从开发期起持续在 TikTok 和 Instagram 发短片，观察到发片次日愿望单增加。他们在发售前一周公布日期，称 Steam 个人日历又带来了数万次愿望单添加。AUTOMATON 回顾称，发售两个月时销量已达 1,000 万份。愿望单和购买量是不同指标，现有资料无法算出每个平台贡献了多少销量。</p>",
+        "两款作品都适合用十秒钟展示规则。变色龙让观众在揭晓前猜答案，钓鱼让观众看见一个明确目标如何意外落空。要验证自己的原型是否也有这种传播力，可以把演示片的字幕和旁白都关掉，请没玩过的人描述玩家想做什么、哪一步出了意外。",
+        "Steam 商店",
+        "https://store.steampowered.com/app/4001890/How_to_Fish/",
+        "GameWith 创始人访谈",
+        "https://gamewith.jp/gamedb/18189/articles/62886",
+        "销量出处",
+        "https://automaton-media.com/articles/newsjp/20261223-486575/"
+      ],
+      [
+        "游戏产业",
+        "12.23",
+        "销量榜里的独立游戏变多了，入行也更容易了吗？",
+        "GameDiscoverCo 于 12 月 19 日公布年度估算，日媒 AUTOMATON 在 23 日作了解读。统计对象是 2026 年内发行的 Steam 付费新作，按售出份数排序，排除外部商店销售的 Steam 激活码。前两名依次是《めっちゃカメレオン》和《How to Fish》。</p><h3>先看榜单中段</h3><p>在第 11 至 20 名的十个位置中，研究者归为独立游戏的作品，去年占两席，今年占八席。这一段的占比从 20% 升至 80%，增加 60 个百分点。按同一估算，进入前二十的每款游戏都卖出了至少 200 万份。这说明头部畅销作品的构成发生了变化。</p><h3>再看榜单没有告诉我们的事</h3><p>这十个位置不代表整个商店。报道还援引另一项调查，11 月上架的新作中超过八成的同时在线人数不足十人。并发人数和销量不能互相换算，两个样本覆盖的时间也不同。要判断小团队成功的概率，还需要知道独立新作总量、销量中位数和开发成本。</p>",
+        "假设一款游戏单价 20 元售出 100 万份，另一款单价 200 元售出 15 万份。前者在份数榜更靠前，后者按标价估算的销售额却多出 1,000 万元。这里还没有扣除折扣、退款和分成。下次看到“超过大作”的标题，先看它引用的是哪张榜。",
+        "AUTOMATON · 团队与销量来源",
+        "https://automaton-media.com/articles/newsjp/20261223-486575/"
+      ],
+      [
+        "游戏产业",
+        "12.25",
+        "《Vivid World》把队友变成宝石，自动战斗还剩哪些决策？",
+        "任天堂日本 12 月 25 日的 eShop 周讯收录了 Asobism 于 24 日在日本 Switch 平台推出的《Vivid World》。这是《Vivid Knight》的后续作品。战斗由队伍自动进行，玩家主要在探索地下城时选择收集、买卖和强化哪些伙伴。</p><h3>同一块宝石的三重身份</h3><p>伙伴平时以宝石存在。你可以把它当作队员加入阵容，收集相同宝石合并强化，或者卖掉换取购买其他伙伴的资源。游戏另有可以合成强化的技能宝石。于是，拿到重复伙伴时，玩家需要同时考虑当前队伍能否过关，以及手头资源能否留给之后的组合。</p><p>假设商店里同时出现一颗可以合并的同伴宝石和一个能补上阵容缺口的新伙伴。只展示两者的基础数值，玩家就要靠记忆推演整支队伍的变化。更有用的信息包括合并后会保留哪些效果、替换伙伴会失去哪项加成，以及交易后还剩多少资源。</p>",
+        "这是一个适合练习信息设计的案例。试着为同一次购买画两个界面，一个展示商品属性，一个并排展示交易前后的队伍状态。请玩家解释做出选择的理由，比较哪一版更能帮助他们发现自己会失去什么。",
+        "任天堂日本",
+        "https://www.nintendo.com/jp/topics/article/bc777fdd-4ee0-4374-9b27-4e2dccfad477",
+        "任天堂玩法介绍",
+        "https://store-jp.nintendo.com/item/software/D70010000119725"
+      ],
+      [
+        "AI 与交互",
+        "12.21",
+        "Claude 3D Builds 把草图、模型测试和打印文件放进同一次对话",
+        "12 月 21 日，Anthropic 向 Pro、Max 和 Ultra 用户开放 3D Builds 测试版，覆盖网页、桌面和移动端。可以直接在对话里要求使用 3D Builds，也可以从侧栏的 Library 或 Artifacts 点击加号进入。</p><h3>从输入到交付</h3><p>用户能提交文字、照片、草图或 CAD 文件。生成模型后，既能口述修改，也能自己动手调整。模拟功能可以帮助观察运动，初步应力测试会估计可能弯曲或断裂的位置。要送去切片打印，可导出 STL 或 3MF；需要在其他 CAD 软件中继续修改，可以选择 STEP。模拟只给出估计，涉及承重的部件仍需要实测。</p><h3>用一个真实的尺寸问题检验它</h3><p>以 积木收纳盘为例，外长固定，把隔板高度从 3 改到 4 毫米。如果只改高度，格子的平面净宽应该保持不变。原版把高度变化和净宽变化混在了一起。真正需要检查的是隔板有没有被误加厚、底板有没有跟着变，以及小零件还好不好取。</p><p>可以让同一份模型分别经历文字修改与手动修改，然后从导出的文件里复测关键尺寸。若两次看起来都对，尺寸却不一致，就能看出界面缺少哪种反馈。这是建议的测试方法，本期未进行实机测试。</p>",
+        "12 月 22 日的另一项更新允许用户授权不同项目互发消息。一个实用场景是让展板项目向建模项目询问最终尺寸。对这类跨项目交互，最值得观察的是答案能否指出引用了哪一版记录，以及用户能否控制共享范围。",
+        "Claude 更新日志",
+        "https://claude.com/changelog?account=individual",
+        "3D Builds 官方说明",
+        "https://claude.com/changelog/design-3d-parts-in-claude"
+      ],
+      [
+        "AI 与交互",
+        "12.21",
+        "Voyager 首次展示 GPT-Ada，为什么用一颗处理器来评估它？",
+        "OpenAI 于 12 月 21 日宣布 Voyager，先面向少量企业与研究机构开放。某些项目由合作方直接使用模型，另一些由 OpenAI 研究人员代为运行实验。首个公布的模型是 GPT-Ada，普通用户不能据此认定自己的 ChatGPT 已经可以切换到这一模型。</p><h3>把“更强”拆成可验收的条件</h3><p>OpenAI 过去用相对简单的 32 位 RISC-V 处理器核心测试模型。这次给出书面规格，让模型自行安排 64 位核心的内部结构，并编写描述硬件如何工作的代码。任务同时限制芯片面积，要求运算结果正确，还要在未提前展示的测试任务中跑赢对照核心。</p><p>研究人员用电子设计自动化工具估算性能，再用参考模拟器核对执行结果。按 OpenAI 自报数据，使用最高推理强度时，90% 的设计满足了三项条件。这个比例描述的是特定实验中的设计方案，不能解读成量产芯片的良率，也无法说明实际生产成本。</p>",
+        "对产品团队来说，这个合作模式值得跟踪的地方在于谁负责验收。合作机构可以给出任务、限制和评测环境，模型负责尝试方案。若一个团队只能说“让界面更好用”，却拿不出用户完成任务的标准，就很难复用这种自动验证方式。",
+        "OpenAI",
+        "https://openai.com/index/voyager/"
+      ],
+      [
+        "AI 与交互",
+        "12.22",
+        "金融版 ChatGPT 怎样避免漏掉一条价值五亿美元的脚注？",
+        "12 月 22 日，OpenAI 更新金融服务版 ChatGPT，引入 GPT-6.3 Astra、新的金融检索索引和公司筛选工具。索引会在用户提问前预先处理和概括财务文件，让系统更容易跨年报、季报和业绩电话会寻找相关披露。</p><h3>为什么搜到正确数字仍会答错</h3><p>OpenAI 给出了一个假设案例。某公司年报写着明年有 8 亿美元债务到期，下一份季报却在脚注里披露，其中 5 亿已完成再融资，期限延长五年。若其余条件不变，原来那批债务里近期仍需偿还的只剩 3 亿美元。只引用年报，哪怕逐字准确，也会高估近期偿债压力。</p><h3>从查资料到改模型</h3><p>新版 Excel、Word 和 PowerPoint 插件可以共享对话历史等信息。分析员可以先在对话里查找公司披露，再到 Excel 里调整营收增长假设。机构管理员还可以按岗位限制可用数据和操作权限。</p>",
+        "复查这类结果时，应能从结论返回两条不同日期的原文，再看系统怎样处理旧数字。对这份周报同样适用，股价、评级与产品公告分别来自不同来源，只有把时间对齐，才能讨论它们的关系。",
+        "OpenAI",
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ],
+      [
+        "市场",
+        "12.22",
+        "英伟达跌了 4.60%，同一天整个芯片板块跌了多少？",
+        "12 月 22 日，英伟达从前一交易日的 141.44 美元跌至 134.93 美元，每股减少 6.51 美元。只跟纳斯达克综合指数比较，它多跌了约 3.52 个百分点。换成费城半导体指数，两者跌幅在报道精度下几乎一致。</p><h3>同日收盘涨跌幅 · 美国交易日 12 月 22 日</h3><table><tr><th>比较对象</th><th>当日表现</th></tr><tr><td>标普 500</td><td style=\"background:linear-gradient(90deg,#ffd1b7 6.3%,transparent 0)\">−0.42%</td></tr><tr><td>纳斯达克综合指数</td><td style=\"background:linear-gradient(90deg,#ffd1b7 16.200000000000003%,transparent 0)\">−1.08%</td></tr><tr><td>博通</td><td style=\"background:linear-gradient(90deg,#ffd1b7 40.5%,transparent 0)\">−2.7%</td></tr><tr><td>费城半导体指数</td><td style=\"background:linear-gradient(90deg,#ffd1b7 69%,transparent 0)\">−4.6%</td></tr><tr><td>英伟达</td><td style=\"background:linear-gradient(90deg,#ffd1b7 69%,transparent 0)\">−4.60%</td></tr><tr><td>AMD</td><td style=\"background:linear-gradient(90deg,#ffd1b7 87%,transparent 0)\">−5.8%</td></tr></table><p>路透社报道，美国众议院通过了芯片出口管制相关法案，市场重新评估出口限制可能对未来订单造成的影响。与此同时，标普全球评级把英伟达的信用评级下调到 AA−。前者牵涉多家供应商，后者是对一家企业偿债信用的评估。众议院通过也不等于法案已经生效。</p><h3>随后两个交易日发生了什么</h3><p>英伟达 23 日收于 140.81 美元，较 22 日回升 4.36%；24 日收于 141.83 美元，再涨 0.72%。从 22 日低收盘价回升到 24 日，累计上涨约 5.11%。以 21 日为起点，到 24 日则只上涨 0.28%。两个数字都正确，但前者衡量反弹，后者衡量这段时间的净变化。</p>",
+        "同行普遍下跌，支持板块受到共同冲击的解释。英伟达本身也是行业指数成分股，两者有重叠，无法据此断言评级调整毫无影响。要进一步判断，还需要比较消息发布时间、盘中走势和其他公司的订单披露。",
+        "路透社",
+        "https://www.reuters.com/business/sp-500-nasdaq-futures-slip-chip-export-control-bill-rekindles-ai-jitters-2026-12-22/",
+        "Yahoo Finance 行情",
+        "https://finance.yahoo.com/quote/NVDA/history/"
+      ],
+      [
+        "日本美大与大学院",
+        "12.27 闭展",
+        "三沢紫乃 × MoN Takanawa｜只看一张海报，能听见什么？",
+        "多摩美术大学情报设计课程社会设计方向的三沢紫乃副教授，与东京的 MoN Takanawa 共同策划「SOUND VISUAL」。展览于 12 月 9 日至 27 日在馆内三层举行，跨越入口上方通道及两个实验空间。校方 12 月 3 日已公布活动，本周是最后一个展览周。</p><h3>让声音和画面互相提问</h3><p>三沢研究室与同课程学生把自然声、日常声音、记忆中的声音乃至想象中的声音转译成海报。这里有两个方向。创作者听到声音，选择色彩、线条和形态；观众先看到画面，再猜想声音。两人对同一组线条的理解可能完全不同。展览给声音交互提出了一个值得验证的问题，画面会把听者带向哪一种解释？</p>",
+        "给声音地图做一次小测试。用街市剁肉和敲盐的两段录音，一组人先看插画再听声音，另一组先听声音再看图。分别记录他们描述的节奏、材料和地点。若看图后大家更容易说出物件，却更少提到远近和节奏，就可以考虑把插画放到单声试听之后。此为试验建议，尚无测试结论。",
+        "多摩美术大学展览原文",
+        "https://www.tamabi.ac.jp/news/131540/"
+      ],
+      [
+        "日本美大与大学院",
+        "入试预告",
+        "武藏野 2028 年度修士｜设计信息学与基础设计学提高日语要求",
+        "校方 2026 年 7 月 15 日更新的预告涉及修士和研究生两类选拔。对适用该语言要求的申请者，デザイン情報学、基礎デザイン学两门课程原来接受 JLPT N2 及以上或 EJU 日语 200 分及以上，预告改为 <strong>JLPT N1 合格，或 EJU 日语达到 240 分</strong>。EJU 计入读解、听解及听读解。日本国内四年制大学毕业或预计毕业者另有例外。</p><h3>先确认课程，再看入学年度</h3><p>同校的视觉传达设计等课程在这份预告中仍列为 N2 或 200 分。相近的专业名称对应不同门槛。校方预计自 2027 年 7 月起公布 2028 年度正式简章，届时需复核接受的考试场次、证明提交日期和申请资格。以上是提前公布的规则，未将它算作本周新政。</p>",
+        "如果目标是 2028 年度入学，关键在于校方何时要求收到合格证明。先把出愿截止日与成绩可用日放在一起核对，再决定是否提前考试或考虑 EJU。若申请更晚年度，按对应年度简章重新确认。",
+        "武藏野入试预告 · 大学院部分",
+        "https://www.musabi.ac.jp/admission/note/y2028/",
+        "设计信息学修士课程与研究案例",
+        "https://dinfo.musabi.ac.jp/postgraduate/"
+      ],
+      [
+        "日本美大与大学院",
+        "展览预告",
+        "2027 年 1 至 3 月｜武藏野与多摩，三场展览怎么选？",
+        "以下为日本当地时间。武藏野是全校多个专业的毕业与修了联合展示，多摩两场为不同本科课程的毕业制作展。后两场共用一个场馆，日期相隔一周。</p><h3>1 月 14 至 17 日 · 武藏野美术大学</h3><p>鷹の台校区，9:00–17:00，16:00 停止入场。16、17 日另有面向考生的开放校园活动。优先看デザイン情報学科和基礎デザイン学科。可以专门比较本科与修士作品怎样呈现研究问题、原型和参与者反馈。创意创新等方向另在市谷校区展出。</p><h3>2 月 26 至 28 日 · 多摩「て・まえ」</h3><p>媒体艺术课程，12:00–20:00，末日 18:00 结束。地点为横滨新高岛站地下一层 Art Center NEW。关注声音装置和空间作品时，先记录观众进入、停留和离开的路径，再看创作说明。</p><h3>3 月 5 至 7 日 · 多摩「発送」</h3><p>情报设计课程，同一场馆，12:00–19:00。如果只选一场多摩的展，建议优先看这场。可以把亲子绘画游戏和 材料交换工作坊 当作参照，观察陌生观众如何学会第一步、如何理解协作规则。</p>",
+        "以上观展重点是根据专业方向给出的建议，具体作品以最终展单为准。不能到场时先看武藏野的修士研究案例页，挑一项研究拆成提问、制作、验证三步，再对照自己的展板。",
+        "武藏野毕业与修了展",
+        "https://www.musabi.ac.jp/topics/20261203_03_01/",
+        "多摩媒体艺术展",
+        "https://www.tamabi.ac.jp/news/130000/",
+        "多摩情报设计展",
+        "https://www.tamabi.ac.jp/news/130009/",
+        "武藏野修士研究案例",
+        "https://dinfo.musabi.ac.jp/postgraduate/"
+      ],
+      [
+        "日本美大与大学院",
+        "教师档案",
+        "白石学与楠房子｜同一件交互作品可以提出两种研究问题",
+        "<strong>武藏野 · 白石 学（主任教授）</strong> 在学科访谈中将交互设计的教育方法列为当前主要研究主题。其研究涉及数字媒体内容制作、交互设计和设计基础教育。对 材料交换工作坊 来说，最值得追问的是参与者如何察觉工具本身改变了自己的选择。</p><p>可以记录参与者第一次换盒后的动作。有人先找原来的颜色，有人先清点现有材料，有人直接修改造型。如果工作坊同步揭晓故事反转，若想分辨是哪种变化起作用，可以补做一次故事不变、只交换材料盒的小测试。</p><h3>多摩 · 楠 房子（教授）</h3><p>她以学习设计为中心研究人与计算机的互动，涉及 AR 展示辅助、博物馆内容设计与包容性设计，也承担大学院情报设计相关课程。对亲子绘画游戏，可以比较两种家长提示，一种直接说出画里的物体，另一种只问它下一步会做什么。记录孩子什么时候主动改写情节、什么时候只是重复成人的说法。</p>",
+        "这两位是首期建立的长期观察对象。前者侧重参与者如何学会理解界面，后者适合观察提示怎样影响儿童表达。这里的测试方案由编辑提出，教师资料不代表当周发表了新成果，也不证明其在目标年度招收修士。",
+        "白石学 · 学科访谈",
+        "https://dinfo.musabi.ac.jp/staff/%E7%99%BD%E7%9F%B3-%E5%AD%A6/",
+        "楠房子 · 研究与课程",
+        "https://www.idd.tamabi.ac.jp/design/teaching-staff/23/"
+      ]
+    ]
+  }
+]</script><script>
+const $=s=>document.querySelector(s),sel=$('select')
+issues.forEach((i,n)=>sel.add(new Option(i.type+'  '+i.date,n)))
+function show(){
+const i=issues[sel.value];$('em').textContent=i.type+'   /   '+i.date;$('h1').textContent=i.title;$('section p').textContent=i.intro
+$('nav').replaceChildren()
+for(const label of new Set(['全部',...i.items.map(a=>a[0])])){
+let b=document.createElement('button');b.textContent=label;$('nav').append(b)
+b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));$('main').innerHTML=i.items.filter(a=>label==='全部'||a[0]===label).map(([c,d,t,p,n,...links],idx)=>'<article id="story'+idx+'"><aside>'+c+'<time>'+d+'</time></aside><div><h2>'+t+'</h2>'+(p.includes('</p>')?'<p>'+p:'<p>'+p+'</p>')+'<details open><summary>编辑观察</summary><p>'+n+'</p></details>'+links.map((x,j)=>j%2?'':'<a target="_blank" rel="noopener" href="'+links[j+1]+'">'+x+' ↗</a>').join('')+'</div></article>').join('');$('#toc').innerHTML=Array.from(document.querySelectorAll('h2'),(e,j)=>'<a href="#story'+j+'">'+String(j+1).padStart(2,'0')+'　'+e.textContent+'</a>').join('')}
+}$('button').click()}
+sel.onchange=show;show()
+</script></html>
