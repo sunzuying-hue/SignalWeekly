@@ -178,4 +178,70 @@ if(rev!==mark)return
 issues=JSON.parse(new TextDecoder().decode(plain));dlg.close();trigger.textContent='锁定个人界面';show()
 }catch{if(mark===rev)msg.textContent='解锁失败，请检查密码大小写后重试。'}
 }
-</script></html>
+</script><!-- admissions:start -->
+<style>
+#switcher,#filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+#archive[hidden],body.study :is(section,nav,main,#toc,a[href="#top"],header select){display:none}
+#archive{padding-bottom:36px}#archive h2{font-size:clamp(25px,4vw,42px);margin:0;line-height:1.35}
+#archive .banner{padding:4%;background:#dafe75;border-radius:12px}
+#filters select,#filters input{margin:0;border:1px solid #9da598;background:transparent;border-radius:24px;padding:6px 14px;font:inherit;color:inherit;min-width:0}
+#filters input{flex:1;min-width:min(210px,100%)}
+#records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px;margin-top:14px}
+#records>div{background:#fffef8;border:1px solid #d6d9cc;padding:22px;border-radius:12px;display:flex;flex-direction:column}
+#records h3{font-size:21px;line-height:1.4;margin:10px 0 4px}
+#records p{margin:10px 0 20px;font-size:16px}
+#records small{line-height:1.6;color:#47644e}
+#records a{margin-top:auto;color:#28583a;text-decoration:underline}
+</style>
+<div id="switcher"><button>资讯周刊</button><button>考学资料库</button></div>
+<div id="archive" hidden>
+<div class="banner"><small>GRADUATE STUDIES　/　修士課程</small><h2>日本美大考学资料库</h2>按入学年度查阅。往年要求仅供参考，申请时请核对当年度募集要项。</div>
+<div id="filters"><select aria-label="院校"></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
+<div id="countStudy" aria-live="polite"></div><div id="records"></div></div>
+<script>
+;(()=>{
+const sources={
+m:"https://www.musabi.ac.jp/admission/graduate/ma/",
+t:"https://www.tamabi.ac.jp/wp-content/uploads/2026/11/2027master.pdf",
+ma:"https://www.musabi.ac.jp/wp-content/uploads/2025/11/2026_master_a_result.pdf",
+ta:"https://www.tamabi.ac.jp/wp-content/uploads/2026/05/result26_gs_0520.pdf"
+}
+// 来源、入学年度、类别、专业、标题、中文解读、核实日、状态、变更
+const admissions=[
+["m",2027,"语言条件","设计专攻 · 外国籍申请者","武藏野｜日语最低要求与建议水平","一般要求 JLPT N2 以上或 EJU 日语读解与听解、听读解合计至少 200 分。部分课程建议 N1 或 280 分，未达到建议水平仍可申请。JLPT 接受 2011 年 7 月至 2026 年 7 月的成绩。永住者及部分在日就读者另有规定。"],
+["t",2027,"语言条件","情報デザイン","多摩｜先确认小论文答题语言","情报设计可选日语或英语。选择英语作答可免交该项日语考试成绩，课程原则上仍以日语授课。无豁免时需 JLPT N1，或 EJU 日语读听合计至少 260 分且记述至少 35 分。JLPT 限 2024 年 7 月至 2026 年 7 月的指定场次。见「出願資格」。"],
+["m",2027,"募集要项","デザイン情報学コース","武藏野｜设计信息学走 A 日程","2026 年 8 月 21 至 27 日出愿，9 月 26 至 27 日为 A 日程考试窗口，10 月 9 日公布结果。具体科目和到场日期按课程表核对。"],
+["t",2027,"募集要项","情報デザイン","多摩｜海外寄件按送达日期计算","2026 年 12 月 1 日 13 时至 8 日 18 时完成网上登记及缴费（日本时间）。日本国内寄件以截止日邮戳为准，海外寄件须在 12 月 8 日前送达，含当天。"],
+["m",2027,"募集要项","基礎デザイン学コース","武藏野｜基础设计学走 B 日程","2026 年 11 月 24 日至 12 月 1 日出愿。B 日程考试窗口为 2027 年 1 月 20 至 22 日，1 月 26 日公布结果。具体考试日依课程而定。"],
+["t",2027,"考试与作品","情報デザイン","多摩｜屏幕作品如何现场展示","原则上自带笔记本电脑或平板演示。连接外接显示器时需自备支持 HDMI 输出的转接器，还要准备设备无法播放时的替代展示方案。见作品提交说明。"],
+["ma",2026,"录取数据","デザイン情報学コース","武藏野｜18 人报考，6 人合格","修士 A 日程。按合格人数除以志愿人数计算，合格占比 33.3%。校方表中未列实际应试人数，数据也未单列留学生。"],
+["ta",2026,"录取数据","情報デザイン","多摩｜111 人报考，16 人合格","82 人实际应试，16 人入学。按志愿人数计算，合格占比 14.4%，按实际应试人数计算为 19.5%。该行统计整个情报设计研究领域。"],
+["t",2027,"教授与研究室","情報デザイン","多摩｜体验、媒体与社会设计","I-D1 经验设计研究由植村朋弘、矢野英樹列名。I-D2 媒体设计研究列有清水淳子、高見真平。I-D3 社会设计研究列有楠房子、三沢紫乃。可在要项内搜索代码定位研究组。"],
+["t",2027,"教授与研究室","メディア芸術","多摩｜声音艺术、影像与装置","I-A4 声音与媒体艺术研究列有谷口暁彦、福原志保。I-A5 摄影与影像研究列有港千尋、佐々木成明。I-A6 未来装置研究列有森脇裕之、久保ガエタン。"]
+].map(([s,year,type,major,title,body,checked="2026-12-30",status="往年参考",change=""])=>({school:s.startsWith("m")?"武藏野美术大学":"多摩美术大学",year,type,major,title,body,checked,status,change,url:sources[s]}))
+const panel=$('#archive'),bar=$('#switcher'),q=$('#filters input'),list=$('#records'),keys=['school','year','type'],filters=[...panel.querySelectorAll('select')]
+$('header').after(bar,panel)
+function render(){
+list.replaceChildren()
+const data=admissions.filter(r=>filters.every((f,i)=>!f.value||String(r[keys[i]])===f.value)&&q.value.trim().toLowerCase().split(/\s+/).every(w=>Object.values(r).join(' ').toLowerCase().includes(w)))
+$('#countStudy').textContent=data.length?'共 '+data.length+' 条资料':'没有匹配的资料，请调整筛选条件或重置。'
+for(const r of data){
+const card=document.createElement('div')
+function add(tag,t){const e=document.createElement(tag);e.textContent=t;card.append(e);return e}
+add('small',r.year+' 年度　/　'+r.status+'　/　'+r.type)
+add('h3',r.title);add('small',r.major);add('p',r.body)
+if(r.change)add('p',r.change)
+const a=add('a',r.school+' · 官方原文 ↗');a.href=r.url;a.target='_blank';a.rel='noopener'
+add('small','核实于 '+r.checked)
+list.append(card)
+}}
+filters.forEach((f,i)=>{f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v,v));f.onchange=render})
+q.oninput=render;$('#filters button').onclick=()=>{for(const f of filters)f.value='';q.value='';render()}
+function switchView(){const on=location.hash==='#admissions';document.body.classList.toggle('study',on);panel.hidden=!on;[...bar.children].forEach((b,i)=>{b.classList.toggle('active',i===Number(on));b.setAttribute('aria-pressed',i===Number(on))})}
+bar.firstChild.onclick=()=>{location.hash='';switchView()}
+bar.lastChild.onclick=()=>{location.hash='admissions';switchView()}
+addEventListener('hashchange',switchView);render();switchView()
+})()
+</script>
+<!-- admissions:end -->
+</html>
