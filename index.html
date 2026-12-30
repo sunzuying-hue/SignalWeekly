@@ -200,8 +200,8 @@ issues=JSON.parse(new TextDecoder().decode(plain));dlg.close();trigger.textConte
 <div class="lex-kinds"><button data-kind="">全部</button><button data-kind="词汇">词汇</button><button data-kind="长句">长句</button><button data-kind="补充">补充</button><output aria-live="polite"></output><button class="lex-expand">全部展开 ＋</button></div>
 <div class="lex-results"></div><button onclick="window.scrollTo(0,0)">↑ 回到顶部</button></div>
 <div id="archive" hidden>
-<div class="banner"><small>GRADUATE STUDIES　/　修士課程</small><h2>日本美大考学资料库</h2>按入学年度查阅。往年要求仅供参考，申请时请核对当年度募集要项。</div>
-<div id="filters"><select aria-label="院校"></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
+<div class="banner"><small>GRADUATE STUDIES　/　修士課程</small><h2>日本美大考学资料库</h2>9 所院校 · 修士研究方向与历年招生资料。院校档案不限定年度，出愿条件以当年募集要项为准。</div>
+<div id="schoolIndex" aria-label="按院校浏览"></div><div id="filters"><select aria-label="院校"></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
 <div id="countStudy" aria-live="polite"></div><div id="records"></div></div>
 <script>
 ;(()=>{
@@ -224,23 +224,115 @@ const admissions=[
 ["t",2027,"教授与研究室","情報デザイン","多摩｜体验、媒体与社会设计","I-D1 经验设计研究由植村朋弘、矢野英樹列名。I-D2 媒体设计研究列有清水淳子、高見真平。I-D3 社会设计研究列有楠房子、三沢紫乃。可在要项内搜索代码定位研究组。"],
 ["t",2027,"教授与研究室","メディア芸術","多摩｜声音艺术、影像与装置","I-A4 声音与媒体艺术研究列有谷口暁彦、福原志保。I-A5 摄影与影像研究列有港千尋、佐々木成明。I-A6 未来装置研究列有森脇裕之、久保ガエタン。"]
 ].map(([s,year,type,major,title,body,checked="2026-12-30",status="往年参考",change=""])=>({school:s.startsWith("m")?"武藏野美术大学":"多摩美术大学",year,type,major,title,body,checked,status,change,url:sources[s]}))
+const schoolProfiles=[
+ [
+  "多摩美术大学",
+  "情报设计",
+  "美術研究科／デザイン専攻／情報デザイン研究領域",
+  "分为经验设计、媒体设计和社会设计等研究组。查找交互课题时，可从服务体验、跨媒体沟通或游戏化切入。",
+  "www.tamabi.ac.jp/academic-programs/graduate/interaction-design/",
+  "多摩美術大学 情报设计学科"
+ ],
+ [
+  "武藏野美术大学",
+  "设计信息学",
+  "造形研究科／デザイン専攻／デザイン情報学コース",
+  "研究横跨媒体表现、数字技术与沟通创发三个方向。检索修士资料时使用「デザイン情報学コース」，可与学部课程区分。",
+  "dinfo.musabi.ac.jp/postgraduate/",
+  "武蔵野美術大学 设计情报学科"
+ ],
+ [
+  "东京造形大学",
+  "设计研究领域",
+  "造形研究科／造形専攻／デザイン研究領域",
+  "造形专攻下分设计、美术和造形教育研究领域。查阅募集要项和考试公告时，选择修士课程的设计研究领域。",
+  "www.zokei.ac.jp/career/postgrad/",
+  "東京造形大学"
+ ],
+ [
+  "东京工艺大学",
+  "媒体艺术 · 交互媒体",
+  "芸術学研究科／メディアアート専攻／インタラクティブメディア",
+  "交互媒体是媒体艺术专攻下的八个领域之一。校方将修士阶段标为「博士前期課程」，可跨领域选课。",
+  "www.t-kougei.ac.jp/graduate/arts/",
+  "東京工芸大学 互动媒体"
+ ],
+ [
+  "京都艺术大学",
+  "信息设计与产品设计",
+  "芸術環境専攻／情報デザイン・プロダクトデザイン領域",
+  "信息传播、视觉创作、界面设计和实体产品设计同属这一领域。可对照屏幕交互与实体产品的研究方法。",
+  "www.kyoto-art.ac.jp/graduate/master/art_environment/information/",
+  "京都芸術大学 艺术环境"
+ ],
+ [
+  "京都精华大学",
+  "设计研究科",
+  "デザイン研究科／デザイン専攻",
+  "研究科包含设计和建筑两个专攻。这里优先收录设计专攻，关注社会与产业合作、媒体工具及设计实践。",
+  "www.kyoto-seika.ac.jp/edu/graduate/design/",
+  "京都精華大学"
+ ],
+ [
+  "名古屋艺术大学",
+  "媒体设计研究",
+  "デザイン研究科／メディアデザイン研究",
+  "课程涉及摄影、版画、书籍制作和动画等多种媒体。评估交互方向时，可进一步查看具体导师的研究与修了作品。",
+  "www.nua.ac.jp/faculty/postgraduate/design/curriculum/",
+  "名古屋芸術大学 媒体设计研究领域"
+ ],
+ [
+  "东京工科大学",
+  "设计研究科 · 设计专攻",
+  "デザイン研究科／デザイン専攻",
+  "根据课题安排不同设计领域的多位教师指导。可关注 AI、物联网等技术如何用于设计表达和实际问题研究。",
+  "www.teu.ac.jp/academics/graduate/design.html",
+  "東京工科大学 设计专业"
+ ],
+ [
+  "东京艺术大学",
+  "媒体影像",
+  "映像研究科／メディア映像専攻",
+  "从广义媒体出发，探索对话、传达和表现形式。重点追踪交互影像、媒体装置、作品展示与修士选拔。",
+  "newmedia.geidai.ac.jp/post/9/",
+  "東藝大 东艺大 東京藝術大学 东京艺大"
+ ],
+ [
+  "东京艺术大学",
+  "先端艺术表现",
+  "美術研究科／先端芸術表現専攻",
+  "从美术研究科查找跨媒介创作及研究。此方向与映像研究科分属不同研究科，考试日程和作品要求需分别核实。",
+  "ima.fa.geidai.ac.jp/?page_id=1610",
+  "東藝大 东艺大 東京藝術大学 东京艺大 先端艺术表现"
+ ]
+]
+const schools=[...new Set(schoolProfiles.map(x=>x[0]))]
+admissions.unshift(...schoolProfiles.map(([school,focus,major,body,path,aliases])=>({school,major,body,aliases,title:school+'｜'+focus,type:'院校档案',year:'常设',status:'修士方向',checked:'2026-12-30',url:'https://'+path})))
 const panel=$('#archive'),bar=$('#switcher'),q=$('#filters input'),list=$('#records'),keys=['school','year','type'],filters=[...panel.querySelectorAll('select')]
 $('header').after(bar,panel,$('#lexicon'))
+const index=$('#schoolIndex')
+for(const [i,name] of schools.entries()){
+ const b=document.createElement('button')
+ b.textContent=String(i+1).padStart(2,'0')+'　'+name
+ b.onclick=()=>{const selected=filters[0].value===name;filters[0].value=selected?'':name;filters[1].value=filters[2].value=q.value='';render()}
+ index.append(b)
+}
 function render(){
+Array.from(index.children).forEach((b,i)=>b.setAttribute('aria-pressed',schools[i]===filters[0].value))
 list.replaceChildren()
 const data=admissions.filter(r=>filters.every((f,i)=>!f.value||String(r[keys[i]])===f.value)&&q.value.trim().toLowerCase().split(/\s+/).every(w=>Object.values(r).join(' ').toLowerCase().includes(w)))
 $('#countStudy').textContent=data.length?'共 '+data.length+' 条资料':'没有匹配的资料，请调整筛选条件或重置。'
 for(const r of data){
 const card=document.createElement('div')
 function add(tag,t){const e=document.createElement(tag);e.textContent=t;card.append(e);return e}
-add('small',r.year+' 年度　/　'+r.status+'　/　'+r.type)
+add('small',(r.type==='院校档案'?'大学院':r.year+' 年度')+'　/　'+r.status+'　/　'+r.type)
 add('h3',r.title);add('small',r.major);add('p',r.body)
 if(r.change)add('p',r.change)
 const a=add('a',r.school+' · 官方原文 ↗');a.href=r.url;a.target='_blank';a.rel='noopener'
 add('small','核实于 '+r.checked)
 list.append(card)
 }}
-filters.forEach((f,i)=>{f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v,v));f.onchange=render})
+filters.forEach((f,i)=>{f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v==="常设"?"不限年度的档案":v,v));f.onchange=render})
 q.oninput=render;$('#filters button').onclick=()=>{for(const f of filters)f.value='';q.value='';render()}
 const pages=['','#admissions','#vocabulary']
 function switchView(){
@@ -255,6 +347,11 @@ addEventListener('hashchange',switchView);render();switchView()
 })()
 </script>
 <style id="signal-editorial">
+#schoolIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 30px;border-top:1px solid}
+#schoolIndex button{font:16px/1.7 var(--serif);text-align:left;padding:13px 8px;border-bottom:1px solid #ddd}
+#schoolIndex button[aria-pressed=true]{background:black;color:white}
+@media(max-width:720px){#schoolIndex{grid-template-columns:repeat(2,minmax(0,1fr))}#schoolIndex button{font-size:14px;padding:9px 3px}}
+@media(max-width:365px){#schoolIndex{grid-template-columns:1fr}}
 :root{--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--rule:#dcdcdc}
 body{width:auto;padding:0 10vw 0 5vw;color:#090909;background:white;font-family:Arial,"PingFang SC",sans-serif;overflow-wrap:anywhere}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#1010100b 1px,transparent 1px) 5vw 0/17vw 100%}
