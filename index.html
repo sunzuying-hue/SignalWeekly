@@ -193,7 +193,12 @@ issues=JSON.parse(new TextDecoder().decode(plain));dlg.close();trigger.textConte
 #records small{line-height:1.6;color:#47644e}
 #records a{margin-top:auto;color:#28583a;text-decoration:underline}
 </style>
-<div id="switcher"><button>资讯周刊</button><button>考学资料库</button></div>
+<div id="switcher"><button>资讯周刊</button><button>考学资料库</button><button>专业词汇</button></div>
+<div id="lexicon" hidden>
+<div class="lex-title"><div><small>DESIGN VOCABULARY　/　01 — 25</small><h2>专业词汇</h2><span class="lex-stats"></span></div><svg viewBox="0 0 440 150" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M10 145Q220 70 100 5"/><path d="M14 145Q220 75 104 5"/><path d="M18 145Q220 79 108 5"/><path d="M22 145Q220 84 112 5"/><path d="M26 145Q220 88 116 5"/><path d="M30 145Q220 92 120 5"/><path d="M34 145Q220 97 124 5"/><path d="M38 145Q220 101 128 5"/><path d="M42 145Q220 105 132 5"/><path d="M46 145Q220 108 136 5"/><path d="M50 145Q220 112 140 5"/><path d="M54 145Q220 115 144 5"/><path d="M58 145Q220 118 148 5"/><path d="M62 145Q220 121 152 5"/><path d="M66 145Q220 124 156 5"/><path d="M70 145Q220 126 160 5"/><path d="M74 145Q220 129 164 5"/><path d="M78 145Q220 130 168 5"/><path d="M82 145Q220 132 172 5"/><path d="M86 145Q220 133 176 5"/><path d="M90 145Q220 134 180 5"/><path d="M94 145Q220 135 184 5"/><path d="M98 145Q220 135 188 5"/><path d="M102 145Q220 135 192 5"/><path d="M106 145Q220 135 196 5"/><path d="M110 145Q220 134 200 5"/><path d="M114 145Q220 133 204 5"/><path d="M118 145Q220 132 208 5"/><path d="M122 145Q220 130 212 5"/><path d="M126 145Q220 128 216 5"/><path d="M130 145Q220 126 220 5"/><path d="M134 145Q220 124 224 5"/><path d="M138 145Q220 121 228 5"/><path d="M142 145Q220 118 232 5"/><path d="M146 145Q220 115 236 5"/><path d="M150 145Q220 111 240 5"/><path d="M154 145Q220 108 244 5"/><path d="M158 145Q220 104 248 5"/><path d="M162 145Q220 100 252 5"/><path d="M166 145Q220 96 256 5"/><path d="M170 145Q220 92 260 5"/><path d="M174 145Q220 87 264 5"/><path d="M178 145Q220 83 268 5"/><path d="M182 145Q220 79 272 5"/><path d="M186 145Q220 74 276 5"/><path d="M190 145Q220 69 280 5"/><path d="M194 145Q220 65 284 5"/><path d="M198 145Q220 60 288 5"/><path d="M202 145Q220 56 292 5"/><path d="M206 145Q220 52 296 5"/><path d="M210 145Q220 47 300 5"/><path d="M214 145Q220 43 304 5"/><path d="M218 145Q220 39 308 5"/><path d="M222 145Q220 35 312 5"/><path d="M226 145Q220 31 316 5"/><path d="M230 145Q220 28 320 5"/><path d="M234 145Q220 24 324 5"/><path d="M238 145Q220 21 328 5"/><path d="M242 145Q220 18 332 5"/><path d="M246 145Q220 16 336 5"/><path d="M250 145Q220 13 340 5"/><path d="M254 145Q220 11 344 5"/><path d="M258 145Q220 9 348 5"/><path d="M262 145Q220 8 352 5"/><path d="M266 145Q220 7 356 5"/><path d="M270 145Q220 6 360 5"/><path d="M274 145Q220 5 364 5"/><path d="M278 145Q220 5 368 5"/><path d="M282 145Q220 5 372 5"/><path d="M286 145Q220 5 376 5"/><path d="M290 145Q220 6 380 5"/><path d="M294 145Q220 7 384 5"/><path d="M298 145Q220 8 388 5"/><path d="M302 145Q220 10 392 5"/><path d="M306 145Q220 12 396 5"/><path d="M310 145Q220 14 400 5"/><path d="M314 145Q220 17 404 5"/><path d="M318 145Q220 19 408 5"/><path d="M322 145Q220 22 412 5"/><path d="M326 145Q220 26 416 5"/><path d="M330 145Q220 29 420 5"/><path d="M334 145Q220 33 424 5"/><path d="M338 145Q220 36 428 5"/><path d="M342 145Q220 40 432 5"/><path d="M346 145Q220 44 436 5"/><path d="M350 145Q220 49 440 5"/></g></svg></div>
+<div class="lex-tools"><div class="lex-search"><input type="search" aria-label="搜索专业词汇" placeholder="搜索单词、释义、假名或例句" autocomplete="off"></div><select aria-label="按天筛选"><option value="">全部天数</option></select><button class="lex-reset">重置</button></div>
+<div class="lex-kinds"><button data-kind="">全部</button><button data-kind="词汇">词汇</button><button data-kind="长句">长句</button><button data-kind="补充">补充</button><output aria-live="polite"></output><button class="lex-expand">全部展开 ＋</button></div>
+<div class="lex-results"></div><button onclick="window.scrollTo(0,0)">↑ 回到顶部</button></div>
 <div id="archive" hidden>
 <div class="banner"><small>GRADUATE STUDIES　/　修士課程</small><h2>日本美大考学资料库</h2>按入学年度查阅。往年要求仅供参考，申请时请核对当年度募集要项。</div>
 <div id="filters"><select aria-label="院校"></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
@@ -220,7 +225,7 @@ const admissions=[
 ["t",2027,"教授与研究室","メディア芸術","多摩｜声音艺术、影像与装置","I-A4 声音与媒体艺术研究列有谷口暁彦、福原志保。I-A5 摄影与影像研究列有港千尋、佐々木成明。I-A6 未来装置研究列有森脇裕之、久保ガエタン。"]
 ].map(([s,year,type,major,title,body,checked="2026-12-30",status="往年参考",change=""])=>({school:s.startsWith("m")?"武藏野美术大学":"多摩美术大学",year,type,major,title,body,checked,status,change,url:sources[s]}))
 const panel=$('#archive'),bar=$('#switcher'),q=$('#filters input'),list=$('#records'),keys=['school','year','type'],filters=[...panel.querySelectorAll('select')]
-$('header').after(bar,panel)
+$('header').after(bar,panel,$('#lexicon'))
 function render(){
 list.replaceChildren()
 const data=admissions.filter(r=>filters.every((f,i)=>!f.value||String(r[keys[i]])===f.value)&&q.value.trim().toLowerCase().split(/\s+/).every(w=>Object.values(r).join(' ').toLowerCase().includes(w)))
@@ -237,9 +242,15 @@ list.append(card)
 }}
 filters.forEach((f,i)=>{f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v,v));f.onchange=render})
 q.oninput=render;$('#filters button').onclick=()=>{for(const f of filters)f.value='';q.value='';render()}
-function switchView(){const on=location.hash==='#admissions';document.body.classList.toggle('study',on);panel.hidden=!on;[...bar.children].forEach((b,i)=>{b.classList.toggle('active',i===Number(on));b.setAttribute('aria-pressed',i===Number(on))})}
-bar.firstChild.onclick=()=>{location.hash='';switchView()}
-bar.lastChild.onclick=()=>{location.hash='admissions';switchView()}
+const pages=['','#admissions','#vocabulary']
+function switchView(){
+ const idx=Math.max(0,pages.indexOf(location.hash))
+ document.body.classList.toggle('study',idx!==0)
+ panel.hidden=idx!==1
+ $('#lexicon').hidden=idx!==2
+ ;[...bar.children].forEach((b,i)=>{b.classList.toggle('active',i===idx);b.setAttribute('aria-pressed',i===idx)})
+}
+;[...bar.children].forEach((b,i)=>b.onclick=()=>{location.hash=pages[i];switchView();window.scrollTo(0,0)})
 addEventListener('hashchange',switchView);render();switchView()
 })()
 </script>
@@ -306,4 +317,56 @@ host.insertAdjacentHTML('beforeend','<svg class="signal" aria-hidden="true" view
 </script>
 <!-- admissions:end -->
 <!-- Pages release: monochrome-20261230 -->
+<style>
+#switcher{flex-wrap:nowrap}
+#switcher button{flex:none}
+#lexicon{padding-bottom:30px}
+.lex-title,.lex-tools,.lex-kinds,.lex-search{display:flex;align-items:center}
+.lex-title{justify-content:space-between;padding:clamp(38px,6vw,96px) 0}
+.lex-title svg{width:42%;margin:0}
+.lex-title small{font:bold 12px Arial;letter-spacing:.07em}
+.lex-title h2{font:500 clamp(40px,4.5vw,84px)/1.35 var(--serif);margin:14px 0}
+.lex-stats,.lex-kinds output{font-size:13px;color:#555}
+.lex-tools{border-block:1px solid;gap:20px;padding:12px 0}
+.lex-tools select,.lex-tools button,.lex-kinds button{border:0}
+.lex-tools select{max-width:32%;font-size:16px}
+.lex-search{flex:1;min-width:0;gap:14px}
+.lex-search:before{content:"";border:2px solid;border-radius:50%;width:13px;height:13px;flex:none;box-shadow:8px 8px 0 -7px,6px 6px 0 -7px,10px 10px 0 -7px}
+.lex-search input{min-width:0;width:100%;border:0;background:none;padding:8px;font:inherit;font-size:18px}
+.lex-kinds{gap:8px;padding:15px 0 25px;flex-wrap:wrap}
+.lex-kinds output{margin-left:auto}
+.lex-kinds button{padding:4px 12px}
+.lex-kinds [aria-pressed=true]{background:black;color:white}
+#lexicon details{max-width:none;background:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+#lexicon details[open]{border-color:black}
+#lexicon summary{display:grid;list-style:none;grid-template-columns:10% 32% 1fr 30px;align-items:baseline;padding:27px 0;font:16px/1.65 Arial,sans-serif}
+#lexicon summary::-webkit-details-marker{display:none}
+#lexicon summary:after{content:'+';font:23px Arial;text-align:right}
+#lexicon details[open] summary:after{content:'−'}
+#lexicon summary:hover strong{text-decoration:underline;text-underline-offset:5px}
+.lex-word{padding-right:10px}
+.lex-word strong{font:600 clamp(22px,2vw,38px)/1.2 Georgia,var(--serif)}
+#lexicon summary span{display:block;font:15px/1.7 Arial,sans-serif;color:#595959;margin-top:5px}
+.lex-body{margin:0 5% 30px 10%;border-left:2px solid;padding:0 0 0 24px}
+.lex-body p{max-width:56em;margin:6px 0;line-height:1.8}
+.lex-body .lex-en{font:21px/1.5 Georgia,serif;max-width:42em}
+.lex-body .lex-pair{font-size:14px;color:#555;margin:16px 0}
+#lexicon mark{background:#ffe982;color:black}
+@media(min-width:901px) and (max-height:550px){#switcher{gap:1vh;overflow:auto;justify-content:safe center}#switcher button{font-size:14px;padding:5px}}
+@media(max-width:900px){
+#switcher{gap:0;justify-content:space-between}
+#switcher button{letter-spacing:.04em;font-size:clamp(13px,3.7vw,15px)}
+#lexicon summary{grid-template-columns:1fr 26px;gap:6px;padding:20px 0}
+#lexicon summary:after{grid-row:1;grid-column:2}
+.lex-gloss,.lex-word{grid-column:1/-1}
+.lex-word strong{font-size:26px}
+.lex-title svg{width:34%}.lex-title small{font-size:10px}
+.lex-search{flex-basis:100%}.lex-tools{flex-wrap:wrap;gap:3px}
+.lex-tools select{margin:0 auto 0 0;max-width:75%}
+.lex-search input{font-size:16px}.lex-kinds{gap:3px}
+.lex-kinds button{padding:5px;font-size:13px}
+.lex-body{margin:0 0 20px;padding-left:14px}
+}
+</style>
+<script src="./vocabulary.js"></script>
 </html>
