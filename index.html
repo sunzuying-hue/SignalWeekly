@@ -201,7 +201,7 @@ issues=JSON.parse(new TextDecoder().decode(plain));dlg.close();trigger.textConte
 <div class="lex-results"></div><button onclick="window.scrollTo(0,0)">↑ 回到顶部</button></div>
 <div id="archive" hidden>
 <div class="banner"><small>GRADUATE STUDIES　/　修士課程</small><h2>日本美大考学资料库</h2>9 所院校 · 修士研究方向与历年招生资料。院校档案不限定年度，出愿条件以当年募集要项为准。</div>
-<div id="schoolIndex" aria-label="按院校浏览"></div><div id="filters"><select aria-label="院校"></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
+<div id="schoolIndex" aria-label="按院校浏览"></div><div id="filters"><select aria-label="院校"><option value="">全部院校（9 所）</option><option>多摩美术大学</option><option>武藏野美术大学</option><option>东京造形大学</option><option>东京工艺大学</option><option>京都艺术大学</option><option>京都精华大学</option><option>名古屋艺术大学</option><option>东京工科大学</option><option>东京艺术大学</option></select><select aria-label="入学年度"></select><select aria-label="资料类型"></select><input type="search" aria-label="检索资料" placeholder="搜索教授、专业、N1…"><button>重置</button></div>
 <div id="countStudy" aria-live="polite"></div><div id="records"></div></div>
 <script>
 ;(()=>{
@@ -321,7 +321,7 @@ function render(){
 Array.from(index.children).forEach((b,i)=>b.setAttribute('aria-pressed',schools[i]===filters[0].value))
 list.replaceChildren()
 const data=admissions.filter(r=>filters.every((f,i)=>!f.value||String(r[keys[i]])===f.value)&&q.value.trim().toLowerCase().split(/\s+/).every(w=>Object.values(r).join(' ').toLowerCase().includes(w)))
-$('#countStudy').textContent=data.length?'共 '+data.length+' 条资料':'没有匹配的资料，请调整筛选条件或重置。'
+$('#countStudy').textContent=data.length?new Set(data.map(r=>r.school)).size+' 所院校 · 共 '+data.length+' 条资料':'没有匹配的资料，请调整筛选条件或重置。'
 for(const r of data){
 const card=document.createElement('div')
 function add(tag,t){const e=document.createElement(tag);e.textContent=t;card.append(e);return e}
@@ -332,7 +332,14 @@ const a=add('a',r.school+' · 官方原文 ↗');a.href=r.url;a.target='_blank';
 add('small','核实于 '+r.checked)
 list.append(card)
 }}
-filters.forEach((f,i)=>{f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v==="常设"?"不限年度的档案":v,v));f.onchange=render})
+filters.forEach((f,i)=>{
+if(i===0){
+ const names=[...new Set([...schools,...admissions.map(r=>r.school)])]
+ f.replaceChildren(new Option('全部院校（'+names.length+' 所）',''),...names.map(name=>new Option(name,name)))
+ f.onchange=render
+ return
+}
+f.add(new Option(['全部院校','全部年度','全部类型'][i],''));for(const v of new Set(admissions.map(r=>r[keys[i]])))f.add(new Option(v==="常设"?"不限年度的档案":v,v));f.onchange=render})
 q.oninput=render;$('#filters button').onclick=()=>{for(const f of filters)f.value='';q.value='';render()}
 const pages=['','#admissions','#vocabulary']
 function switchView(){
